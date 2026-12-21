@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ImageLightbox from "./components/ImageLightbox";
 
 // ===== ข้อมูลทั้งหมดของหน้า แก้ตรงนี้ที่เดียว =====
 const EMAIL = "a.nattapong.kong@gmail.com";
@@ -208,12 +209,13 @@ export default function Home() {
       <section id="projects" className="flex flex-col gap-7 py-14">
         <SectionLabel>01 — ผลงานเด่น</SectionLabel>
         <Card className="flex flex-col gap-9 p-9 md:flex-row">
-          <Image
+          <ImageLightbox
             src="/booking.jpg"
+            fullSrc="/booking-full.jpg"
+            fullWidth={868}
+            fullHeight={1657}
             alt="หน้าจอจองคิวของ SRI.1 E-Booking ใน LINE"
-            width={1600}
-            height={1200}
-            className="aspect-[4/3] w-full self-start rounded-xl object-cover md:w-2/5"
+            className="w-full self-start md:w-2/5"
           />
           <div className="flex flex-1 flex-col gap-4">
             <div className="font-mono text-[13px] uppercase tracking-widest text-accent">
