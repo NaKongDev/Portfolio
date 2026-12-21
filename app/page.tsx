@@ -71,9 +71,9 @@ const experience = [
     period: "เม.ย. 2568 – ปัจจุบัน",
     role: "Front-end Developer",
     points: [
-      "พัฒนา Web Application ด้วย React.js, Next.js และ TypeScript รองรับทุกอุปกรณ์",
+      "ออกแบบ UX/UI และพัฒนาหน้าเว็บเองตั้งแต่ขั้นออกแบบจนขึ้นใช้งานจริง ด้วย React.js, Next.js และ TypeScript รองรับทุกอุปกรณ์",
       "สร้าง UI Components ใช้ซ้ำได้ด้วย Tailwind CSS, MUI และ shadcn/ui",
-      "เชื่อมต่อ Front-end กับ REST API และวางโครงสร้างโค้ดให้ดูแลง่าย ร่วมกับทีมออกแบบ",
+      "เชื่อมต่อ Front-end กับ REST API และวางโครงสร้างโค้ดให้ดูแลง่าย รองรับฟีเจอร์ใหม่",
     ],
   },
   {
