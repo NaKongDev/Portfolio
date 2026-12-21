@@ -3,7 +3,31 @@ import Image from "next/image";
 // ===== ข้อมูลทั้งหมดของหน้า แก้ตรงนี้ที่เดียว =====
 const EMAIL = "a.nattapong.kong@gmail.com";
 const GITHUB_URL = "https://github.com/NaKongDev";
-const LINKEDIN_URL = "#"; // TODO: ใส่ลิงก์ LinkedIn
+const LINKEDIN_URL = ""; // ใส่ลิงก์ LinkedIn เมื่อมี ปุ่มจะขึ้นเอง
+const RESUME_URL = "/Nattapong-Aemlaor-Resume.pdf";
+
+// จุดเด่นแบบอ่านจบใน 5 วินาที
+const highlights = [
+  { value: "2 ปี", label: "ประสบการณ์พัฒนา Web Application" },
+  { value: "React · Next.js · TS", label: "Stack หลักที่ใช้ทำงานทุกวัน" },
+  { value: "ใช้งานจริง", label: "ระบบจองคิวผ่าน LINE OA ของหน่วยงานรัฐ" },
+];
+
+// สิ่งที่ผมช่วยทีมได้
+const strengths = [
+  {
+    title: "Front-end ที่ทีมดูแลต่อได้",
+    desc: "สร้าง UI Components ใช้ซ้ำได้ด้วย Tailwind CSS, MUI และ shadcn/ui วางโครงสร้างโค้ดให้เป็นระเบียบ เพิ่มฟีเจอร์ใหม่ได้เร็ว",
+  },
+  {
+    title: "เชื่อมต่อ Back-end ได้เอง",
+    desc: "เขียน REST API ด้วย Express.js ทำงานกับ PostgreSQL และ Supabase จึงคุยกับทีม Back-end ได้ในภาษาเดียวกัน",
+  },
+  {
+    title: "ส่งงานขึ้นใช้จริง",
+    desc: "พัฒนาระบบตั้งแต่ออกแบบจนผู้ใช้ใช้งานได้จริงผ่าน LINE OA และ LIFF รองรับทั้งมือถือและคอมพิวเตอร์",
+  },
+];
 
 const navLinks = [
   { href: "#projects", label: "ผลงาน" },
@@ -21,7 +45,8 @@ const featured = {
     "ใช้ Supabase เป็นฐานข้อมูลและ Back-end ระบบจึงไม่มีค่าใช้จ่ายรายเดือน",
     "ออกแบบใหม่ทดแทน LINE bot เดิมที่เขียนด้วย Python / Flask",
   ],
-  result: "[ใส่ตัวเลขจริง เช่น จำนวนการจองต่อเดือน หรือเวลารอที่ลดลง]",
+  result:
+    "ประชาชนจองคิวล่วงหน้าได้เองผ่าน LINE ที่ใช้อยู่แล้ว ไม่ต้องติดตั้งแอปหรือมารอที่สำนักงาน และหน่วยงานไม่มีค่าใช้จ่ายรายเดือน",
   stack: ["LINE OA", "LIFF", "React", "Next.js", "Supabase"],
 };
 
@@ -121,14 +146,14 @@ export default function Home() {
           <h1 className="text-4xl font-bold leading-tight md:text-[52px]">
             สวัสดีครับ ผมณัฐพงศ์
             <br />
-            ผมสร้างเว็บที่ใช้งานง่าย
+            Front-end Developer
             <br />
-            และ<span className="text-accent">ใช้งานได้จริง</span>
+            ที่ทำเว็บให้<span className="text-accent">คนใช้ได้จริง</span>
           </h1>
           <p className="max-w-[600px] text-lg text-slate-600">
-            นักพัฒนาซอฟต์แวร์ประสบการณ์ 2 ปี ถนัด React.js, Next.js, TypeScript และ Python
-            เน้นสร้าง UI Components ที่นำกลับมาใช้ซ้ำได้ และเชื่อมต่อ REST API
-            ให้ระบบทำงานได้ลื่นไหลทุกอุปกรณ์
+            ประสบการณ์ 2 ปีกับ React.js, Next.js และ TypeScript ปัจจุบันเป็น Front-end Developer
+            ที่ Harmonious Company สร้าง UI ที่ทีมนำกลับมาใช้ซ้ำได้ เชื่อมต่อ API ได้เอง
+            และเคยพัฒนาระบบจองคิวที่หน่วยงานรัฐใช้งานจริงผ่าน LINE OA
           </p>
           <div className="mt-2 flex flex-wrap gap-3">
             <a
@@ -138,10 +163,11 @@ export default function Home() {
               ดูผลงาน
             </a>
             <a
-              href={`mailto:${EMAIL}`}
+              href={RESUME_URL}
+              download
               className="inline-flex min-h-12 items-center rounded-xl border border-slate-300 px-6 font-semibold hover:border-slate-500"
             >
-              ติดต่อผม
+              ดาวน์โหลด Resume (PDF)
             </a>
           </div>
         </div>
@@ -153,6 +179,29 @@ export default function Home() {
           priority
           className="aspect-square w-full max-w-[320px] rounded-3xl object-cover"
         />
+      </section>
+
+      {/* Highlights */}
+      <section className="grid gap-4 sm:grid-cols-3">
+        {highlights.map((h) => (
+          <div key={h.label} className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+            <div className="text-2xl font-bold text-accent">{h.value}</div>
+            <div className="mt-1 text-sm text-slate-600">{h.label}</div>
+          </div>
+        ))}
+      </section>
+
+      {/* Strengths */}
+      <section className="flex flex-col gap-7 pt-20 pb-6">
+        <SectionLabel>สิ่งที่ผมช่วยทีมได้</SectionLabel>
+        <div className="grid gap-6 md:grid-cols-3">
+          {strengths.map((s) => (
+            <Card key={s.title}>
+              <h3 className="mb-2 text-lg font-bold">{s.title}</h3>
+              <p className="text-slate-600">{s.desc}</p>
+            </Card>
+          ))}
+        </div>
       </section>
 
       {/* Projects */}
@@ -284,13 +333,22 @@ export default function Home() {
             GitHub
           </a>
           <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={RESUME_URL}
+            download
             className="inline-flex min-h-12 items-center rounded-xl border border-slate-600 px-5 font-semibold hover:border-slate-300"
           >
-            LinkedIn
+            Resume (PDF)
           </a>
+          {LINKEDIN_URL && (
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center rounded-xl border border-slate-600 px-5 font-semibold hover:border-slate-300"
+            >
+              LinkedIn
+            </a>
+          )}
         </div>
       </section>
     </div>
