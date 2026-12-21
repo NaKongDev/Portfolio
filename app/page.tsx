@@ -57,7 +57,8 @@ const experience = [
     role: "Software Developer (Internship)",
     points: [
       "พัฒนาเว็บไซต์และระบบจัดการข้อมูลด้วย React.js",
-      "พัฒนาและเชื่อมต่อ Service API ทำงานร่วมกับฐานข้อมูล PostgreSQL",
+      "พัฒนา REST API ด้วย Express.js เพื่อเชื่อมต่อระหว่าง Front-end และ Back-end",
+      "ทำงานร่วมกับฐานข้อมูล PostgreSQL สำหรับจัดเก็บและจัดการข้อมูลของระบบ",
       "ประยุกต์ใช้ AI เพิ่มความสามารถให้ฟังก์ชันในระบบ",
     ],
   },
@@ -116,7 +117,7 @@ export default function Home() {
       {/* Hero */}
       <section id="top" className="flex flex-col-reverse items-center gap-12 py-14 md:flex-row md:py-20">
         <div className="flex flex-1 flex-col gap-5">
-          <SectionLabel>Front-end Developer · ชลบุรี</SectionLabel>
+          <SectionLabel>Front-end Developer · กรุงเทพ</SectionLabel>
           <h1 className="text-4xl font-bold leading-tight md:text-[52px]">
             สวัสดีครับ ผมณัฐพงศ์
             <br />
@@ -195,7 +196,7 @@ export default function Home() {
           </div>
         </Card>
 
-        <div className="grid gap-6 md:grid-cols-2">
+        {/* <div className="grid gap-6 md:grid-cols-2">
           {otherProjects.map((p) => (
             <Card key={p.title} className="flex flex-col gap-3">
               <h3 className="text-xl font-bold">{p.title}</h3>
@@ -210,7 +211,7 @@ export default function Home() {
               </a>
             </Card>
           ))}
-        </div>
+        </div> */}
       </section>
 
       {/* Experience */}
