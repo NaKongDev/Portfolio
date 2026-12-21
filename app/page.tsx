@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 // ===== ข้อมูลทั้งหมดของหน้า แก้ตรงนี้ที่เดียว =====
 const EMAIL = "a.nattapong.kong@gmail.com";
 const GITHUB_URL = "https://github.com/NaKongDev";
@@ -142,22 +144,27 @@ export default function Home() {
             </a>
           </div>
         </div>
-        {/* รูปโปรไฟล์: วางไฟล์ไว้ที่ public/profile.jpg แล้วเปลี่ยน div นี้เป็น
-            <Image src="/profile.jpg" alt="ณัฐพงศ์" width={320} height={320} className="rounded-3xl object-cover" />
-            (import Image from "next/image") */}
-        <div className="flex aspect-square w-full max-w-[320px] items-center justify-center rounded-3xl bg-slate-200 text-sm text-slate-600">
-          รูปโปรไฟล์
-        </div>
+        <Image
+          src="/profile.jpg"
+          alt="รูปโปรไฟล์ ณัฐพงศ์ เอี่ยมละออ"
+          width={320}
+          height={320}
+          priority
+          className="aspect-square w-full max-w-[320px] rounded-3xl object-cover"
+        />
       </section>
 
       {/* Projects */}
       <section id="projects" className="flex flex-col gap-7 py-14">
         <SectionLabel>01 — ผลงานเด่น</SectionLabel>
         <Card className="flex flex-col gap-9 p-9 md:flex-row">
-          {/* ภาพหน้าจอ: ใช้ข้อมูลสมมติหรือเบลอข้อมูลภายในก่อนใส่ */}
-          <div className="flex aspect-[4/3] w-full items-center justify-center rounded-xl bg-blue-100 text-sm text-blue-900 md:w-2/5">
-            ภาพหน้าจอระบบจองคิว
-          </div>
+          <Image
+            src="/booking.jpg"
+            alt="หน้าจอจองคิวของ SRI.1 E-Booking ใน LINE"
+            width={1600}
+            height={1200}
+            className="aspect-[4/3] w-full self-start rounded-xl object-cover md:w-2/5"
+          />
           <div className="flex flex-1 flex-col gap-4">
             <div className="font-mono text-[13px] uppercase tracking-widest text-accent">
               Case study · โปรเจกต์ภายในองค์กร
