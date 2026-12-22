@@ -83,6 +83,7 @@ const otherProjects = [
 const experience = [
   {
     company: "Harmonious Company Ltd.",
+    logo: "/logo-harmonious.png",
     period: "เม.ย. 2568 – ปัจจุบัน",
     role: "Front-end Developer",
     points: [
@@ -93,6 +94,7 @@ const experience = [
   },
   {
     company: "TTT Brother Co., Ltd.",
+    logo: "/logo-ttt.png",
     period: "พ.ค. – ธ.ค. 2567",
     role: "Software Developer (Internship)",
     points: [
@@ -311,9 +313,18 @@ export default function Home() {
         <SectionLabel>02 — ประสบการณ์ทำงาน</SectionLabel>
         {experience.map((e) => (
           <Card key={e.company} className="flex flex-col gap-6 md:flex-row">
-            <div className="md:w-60">
-              <div className="text-lg font-semibold">{e.company}</div>
-              <div className="text-slate-600">{e.period}</div>
+            <div className="flex items-start gap-4 md:w-72">
+              <Image
+                src={e.logo}
+                alt={`โลโก้ ${e.company}`}
+                width={48}
+                height={48}
+                className="h-12 w-12 shrink-0 rounded-xl bg-white object-contain p-1 ring-1 ring-slate-200"
+              />
+              <div>
+                <div className="text-lg font-semibold">{e.company}</div>
+                <div className="text-slate-600">{e.period}</div>
+              </div>
             </div>
             <div className="flex-1">
               <div className="text-lg font-semibold">{e.role}</div>
