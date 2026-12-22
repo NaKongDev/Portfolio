@@ -51,6 +51,20 @@ const featured = {
   stack: ["LINE OA", "LIFF", "React", "Next.js", "Supabase"],
 };
 
+const companySite = {
+  title: "เว็บไซต์บริษัท Harmonious Company Limited",
+  url: "https://www.harmonious.co.th",
+  label: "harmonious.co.th",
+  summary:
+    "เว็บไซต์หลักของบริษัทที่ปรึกษาด้าน SAP และ CRM ที่ให้บริการมากว่า 22 ปี ผมรับผิดชอบทั้งเว็บ ตั้งแต่ออกแบบจนขึ้นใช้งานจริง",
+  did: [
+    "ออกแบบ UX/UI ทั้งเว็บเอง จัดหน้าบริการ ผลงาน และรายชื่อลูกค้าให้อ่านง่าย",
+    "พัฒนาหน้าเว็บด้วย Next.js แบบ Responsive รองรับทุกอุปกรณ์",
+    "ใช้ Claude Code ช่วยแปลงเป็น WordPress Theme (PHP) ให้ทีมแก้ไขเนื้อหาเองได้โดยไม่ต้องเขียนโค้ด",
+  ],
+  stack: ["Next.js", "Tailwind CSS", "WordPress", "PHP", "Claude Code"],
+};
+
 const otherProjects = [
   {
     title: "[ชื่อโปรเจกต์ที่ 2]",
@@ -245,6 +259,33 @@ export default function Home() {
               โปรเจกต์ภายในองค์กร จึงแสดงเฉพาะภาพรวม ยินดีเล่ารายละเอียดเพิ่มเติมในการสัมภาษณ์
             </p>
           </div>
+        </Card>
+
+
+        <Card className="flex flex-col gap-4 p-9">
+          <div className="font-mono text-[13px] uppercase tracking-widest text-accent">
+            งานในบริษัท · ใช้งานจริง
+          </div>
+          <h2 className="text-2xl font-bold leading-snug md:text-3xl">{companySite.title}</h2>
+          <p className="text-slate-600">{companySite.summary}</p>
+          <ul className="list-disc space-y-1.5 pl-5 text-slate-600">
+            {companySite.did.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-2">
+            {companySite.stack.map((s) => (
+              <Chip key={s}>{s}</Chip>
+            ))}
+          </div>
+          <a
+            href={companySite.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-accent hover:underline"
+          >
+            เข้าชมเว็บไซต์ {companySite.label} →
+          </a>
         </Card>
 
         {/* <div className="grid gap-6 md:grid-cols-2">
