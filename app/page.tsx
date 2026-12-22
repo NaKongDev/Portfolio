@@ -65,6 +65,8 @@ const companySite = {
   stack: ["Next.js", "Tailwind CSS", "WordPress", "PHP", "Claude Code"],
 };
 
+// โปรเจกต์ถัดไป: เติมข้อมูลแล้วเอาคอมเมนต์ในส่วน Projects ออก
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const otherProjects = [
   {
     title: "[ชื่อโปรเจกต์ที่ 2]",
@@ -98,7 +100,7 @@ const experience = [
     period: "พ.ค. – ธ.ค. 2567",
     role: "Software Developer (Internship)",
     points: [
-      "พัฒนาเว็บไซต์และระบบจัดการข้อมูลด้วย React.js",
+      "พัฒนาเว็บไซต์และระบบจัดการข้อมูลด้วย React.js, JavaScript, HTML และ CSS",
       "พัฒนา REST API ด้วย Express.js เพื่อเชื่อมต่อระหว่าง Front-end และ Back-end",
       "ทำงานร่วมกับฐานข้อมูล PostgreSQL สำหรับจัดเก็บและจัดการข้อมูลของระบบ",
       "ประยุกต์ใช้ AI เพิ่มความสามารถให้ฟังก์ชันในระบบ",
@@ -109,11 +111,11 @@ const experience = [
 const skills = [
   {
     group: "Front-end",
-    items: ["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "MUI", "shadcn/ui", "Ant Design"],
+    items: ["React.js", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "MUI", "shadcn/ui", "Ant Design"],
   },
   {
     group: "Back-end & Data",
-    items: ["Node.js", "Express.js", "Python", "Flask", "REST API", "LINE Messaging API", "PostgreSQL", "MySQL"],
+    items: ["Node.js", "Express.js", "Python", "Flask", "REST API", "LINE Messaging API", "LIFF", "PostgreSQL", "MySQL", "Supabase"],
   },
 ];
 
